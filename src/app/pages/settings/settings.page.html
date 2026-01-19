@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Métricas de Optimización (App B)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-note color="medium" style="display: block; margin-bottom: 16px;">
+    Este panel muestra los KPIs del proyecto tras aplicar las buenas prácticas de los apartados 2.2 a 2.4. 
+    Los valores comparados con la App A demuestran la mejora en rendimiento y consumo de recursos.
+  </ion-note>
+
+  <ion-accordion-group [multiple]="true">
+    <ion-accordion *ngFor="let cat of catalog" [value]="cat.code">
+      <ion-item slot="header" color="light">
+        <ion-label>
+          <h2 style="font-weight: bold;">Apartado {{ cat.code }}</h2>
+          <p>{{ cat.title }}</p>
+        </ion-label>
+      </ion-item>
+
+      <div slot="content" class="ion-padding">
+        <div *ngFor="let bp of cat.practices" style="margin-bottom: 20px;">
+          <ion-badge color="primary" mode="ios">{{ bp.code }}</ion-badge>
+          <ion-text color="dark"><h3 style="margin: 8px 0;">{{ bp.title }}</h3></ion-text>
+
+          <ion-list lines="full">
+            <ion-item *ngFor="let k of bp.kpis">
+              <ion-label class="ion-text-wrap">
+                <div style="display:flex; justify-content:space-between; align-items: flex-start;">
+                  <div style="flex: 1; padding-right: 10px;">
+                    <ion-text color="dark"><b>{{ k.name }}</b></ion-text>
+                    <p style="font-size: 0.85em; margin-top: 4px;">{{ k.description }}</p>
+                    <ion-note style="font-size: 0.8em;">
+                      Fuente: <b>{{ sourceLabel(k.source) }}</b> 
+                      <span *ngIf="k.target"> | Obj: {{ k.target }}</span>
+                    </ion-note>
+                  </div>
+                  
+                  <div style="text-align: right; min-width: 80px;">
+                    <ion-text color="success">
+                      <h2 style="font-weight: bold; margin: 0;">{{ displayValue(k) }}</h2>
+                    </ion-text>
+                  </div>
+                </div>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+
+  <section style="margin-top: 24px;">
+    <ion-button expand="block" (click)="reset()" color="warning">
+      Resetear contadores AUTO
+    </ion-button>
+    <ion-button expand="block" fill="outline" (click)="refreshBad()" style="margin-top: 8px;">
+      Probar Refresco con Caché (2.4.1)
+    </ion-button>
+    <ion-button expand="block" (click)="back()" color="medium" style="margin-top: 16px;">
+      Volver al Inicio
+    </ion-button>
+  </section>
+</ion-content>

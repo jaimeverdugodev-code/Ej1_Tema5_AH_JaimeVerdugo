@@ -1,0 +1,7 @@
+{
+  "name": "RedSocialBuenasPrácticas",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

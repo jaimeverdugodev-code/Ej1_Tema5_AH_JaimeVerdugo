@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Post {{ postId }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-note *ngIf="title"><b>{{ title }}</b></ion-note>
+  <ion-note *ngIf="error" color="danger">{{ error }}</ion-note>
+
+  <div *ngIf="loading" style="margin-top: 12px;">
+    <ion-spinner name="crescent"></ion-spinner>
+    <ion-note> Cargando comentarios de forma eficiente...</ion-note>
+  </div>
+
+  <ion-list *ngIf="comments.length > 0">
+    <ion-item *ngFor="let c of comments; trackBy: trackByComments">
+      <ion-label class="ion-text-wrap">
+        <ion-text color="dark">
+          <h3 style="font-weight: bold;">{{ c.name }}</h3>
+        </ion-text>
+        
+        <ion-note color="medium" style="display: block; margin-bottom: 4px;">
+          {{ c.email.toLowerCase() }}
+        </ion-note>
+        
+        <p>{{ c.body }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div style="margin-top: 20px; padding-top: 10px; border-top: 1px dashed #ccc;">
+    <ion-note>Elementos en DOM: <b>{{ kpi.kpis.renderItems }}</b></ion-note><br />
+    <ion-note>Suscripciones activas: <b>{{ kpi.kpis.activeSubscriptions }}</b></ion-note>
+  </div>
+
+  <div style="display:flex; gap: 10px; margin-top: 16px;">
+    <ion-button expand="block" (click)="back()">Volver</ion-button>
+    <ion-button expand="block" fill="outline" (click)="goSettings()">Panel de Métricas</ion-button>
+  </div>
+
+</ion-content>
